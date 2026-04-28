@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Esercizio DOM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Esercizio DOM</h2>
+
+    <p>Questo è il primo paragrafo.</p>
+    <p>Questo è il secondo paragrafo.</p>
+    <p>Questo è il terzo paragrafo.</p>
+
+    <button id="colorBtn">Cambia colore</button>
+    <button id="boldBtn">Grassetto</button>
+    <button id="toggleBtn">Mostra/Nascondi</button>
+
+    <script>
+        const paragrafi = document.querySelectorAll("p");
+        const colorBtn = document.getElementById("colorBtn");
+        const boldBtn = document.getElementById("boldBtn");
+        const toggleBtn = document.getElementById("toggleBtn");
+
+        // Funzione per generare un colore random RGB
+        function getRandomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        // Bottone 1: cambia colore (diverso per ogni paragrafo)
+        colorBtn.addEventListener("click", () => {
+            paragrafi.forEach(p => {
+                p.style.color = getRandomColor();
+            });
+        });
+
+        // Bottone 2: grassetto
+        boldBtn.addEventListener("click", () => {
+            paragrafi.forEach(p => {
+                p.style.fontWeight = "bold";
+            });
+        });
+
+        // Bottone 3: mostra/nascondi
+        let visibile = true;
+
+        toggleBtn.addEventListener("click", () => {
+            paragrafi.forEach(p => {
+                if (visibile) {
+                    p.style.display = "none";
+                } else {
+                    p.style.display = "block";
+                }
+            });
+            visibile = !visibile;
+        });
+    </script>
+
+</body>
+</html>
